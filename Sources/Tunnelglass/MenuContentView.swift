@@ -460,6 +460,11 @@ private struct FooterView: View {
             .font(.system(size: 12))
             Spacer()
             Button {
+                AboutPanel.show()
+            } label: {
+                Text("About").font(.system(size: 12))
+            }
+            Button {
                 NSApp.terminate(nil)
             } label: {
                 Text("Quit").font(.system(size: 12))

@@ -101,4 +101,6 @@ See [docs/prior-art.md](docs/prior-art.md) for an honest comparison with Barflar
 
 ## License
 
-[MIT](LICENSE). Tunnelglass is an independent project. It isn't affiliated with or endorsed by Cloudflare, Inc. Cloudflare and cloudflared are trademarks of Cloudflare, Inc.
+Made by Daniel Hayes Smith, Awesome Cause. <!-- TODO: link "Awesome Cause" to its website once the URL is confirmed. -->
+
+[MIT](LICENSE), © 2026 Awesome Cause LLC. Tunnelglass is an independent project. It isn't affiliated with or endorsed by Cloudflare, Inc. Cloudflare and cloudflared are trademarks of Cloudflare, Inc.
