@@ -182,3 +182,22 @@ import Testing
         #expect(Route(hostname: "*.example.com").url == nil)
     }
 }
+
+@Suite struct LocalServerTests {
+    @Test func keepsDevServersAndDropsSystemAppsDatabasesAndEphemeralPorts() {
+        let servers = [
+            LocalServer(port: 5173, pid: 1, name: "node", project: "web"),
+            LocalServer(port: 3000, pid: 2, name: "ruby", project: "api"),
+            LocalServer(port: 5000, pid: 3, name: "ControlCenter"),
+            LocalServer(port: 5432, pid: 4, name: "postgres"),
+            LocalServer(port: 51234, pid: 5, name: "node"),
+            LocalServer(port: 20241, pid: 6, name: "cloudflared"),
+            LocalServer(port: 3000, pid: 7, name: "ruby", project: "api"), // IPv6 twin of :3000
+        ]
+        #expect(LocalServers.shareable(servers).map(\.port) == [3000, 5173])
+    }
+
+    @Test func cwdParsing() {
+        #expect(LocalServers.parseCwds("p10\nfcwd\nn/Users/me/code/web\np11\nfcwd\nn/\n") == [10: "/Users/me/code/web", 11: "/"])
+    }
+}

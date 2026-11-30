@@ -17,7 +17,7 @@ Tunnelglass is a small native macOS app (SwiftUI, no Electron) that finds every 
 - **Real public URLs**: quick tunnel hostnames come from cloudflared's own `/quicktunnel` metrics endpoint. Named tunnel hostnames come from the ingress rules in the config file it runs with (`--config`, or the default search path).
 - **Health at a glance**: green means `/ready` reports edge connections, orange means running but not connected, gray means no metrics server was found.
 - **Copy, open, stop**: one click per URL. Stopping a launchd service boots out the job, so launchd doesn't restart it.
-- **Share a local port**: type `3000`, press Return, and the link is on your clipboard once Cloudflare reports a live connection. Quick tunnels started here stop when you quit. Tunnels started elsewhere keep running.
+- **Share what's running, no port number needed**: Tunnelglass lists the web servers already running on your Mac by name and port, such as "node · my-app :3000". Click **Share** and the link is on your clipboard once Cloudflare reports a live connection. Anything not listed can be shared by entering its port. Quick tunnels started here stop when you quit. Tunnels started elsewhere keep running.
 - **Leaves your setup alone**: quick tunnels use an empty config, so a named tunnel in `~/.cloudflared/config.yml` can't take over. No account, no telemetry. The only network calls go to cloudflared's loopback metrics servers.
 - **Handles a missing cloudflared**: if it isn't installed, the menu shows how to install it.
 
@@ -65,6 +65,7 @@ The script ad-hoc signs the app. Set `SIGN_IDENTITY="Developer ID Application: �
 | Quick tunnel URL | `GET /quicktunnel` → `{"hostname": "…trycloudflare.com"}` |
 | Named tunnel URLs | `ingress[].hostname` in the config cloudflared would load |
 | Health | `GET /ready` → `readyConnections` |
+| Shareable servers | Your processes listening on TCP (`lsof`), skipping ephemeral ports, databases and known background apps, kept when `HEAD /` returns a page, redirect or login wall (checked once per process) |
 | Is it a service? | `launchctl list` (user agents) and `/Library/LaunchDaemons` (system daemons) |
 
 Discovery and parsing live in the UI-free `TunnelKit` module, which has unit tests. The app polls every 4 seconds and whenever the menu opens.

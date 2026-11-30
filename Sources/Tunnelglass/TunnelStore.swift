@@ -20,7 +20,14 @@ final class TunnelStore {
     private(set) var hasScanned = false
     private(set) var cloudflaredPath: String? = CloudflaredLocator.find()
     private(set) var launch: LaunchState = .idle
-    private(set) var recentPorts: [Int] = UserDefaults.standard.array(forKey: "recentPorts") as? [Int] ?? []
+    /// Servers on this Mac worth sharing, such as dev servers.
+    private(set) var localServers: [LocalServer] = []
+    /// Every port this user's processes listen on, to warn when a typed port has nothing behind it.
+    private(set) var listeningPorts: Set<Int> = []
+    /// Ports that answered HTTP, keyed "pid:port", so a web server is probed once.
+    private var httpServers: Set<String> = []
+    /// When a port last failed the probe; it is tried again after 30 seconds in case it was still starting.
+    private var notHTTPSince: [String: Date] = [:]
     private(set) var copiedURL: String?
     private(set) var launchAtLogin = SMAppService.mainApp.status == .enabled
 
@@ -43,8 +50,19 @@ final class TunnelStore {
         if cloudflaredPath == nil { cloudflaredPath = CloudflaredLocator.find() }
         let scanner = scanner
         Task {
-            let result = await Task.detached { await scanner.scan() }.value
+            let (result, local) = await Task.detached { (await scanner.scan(), LocalServers.scan()) }.value
             tunnels = result
+            listeningPorts = local.all
+            let key = { (server: LocalServer) in "\(server.pid):\(server.port)" }
+            let unprobed = local.shareable.filter {
+                !httpServers.contains(key($0)) && (notHTTPSince[key($0)].map { Date().timeIntervalSince($0) > 30 } ?? true)
+            }
+            let web = await LocalServers.webServers(among: unprobed)
+            for server in unprobed {
+                if web.contains(server) { httpServers.insert(key(server)); notHTTPSince[key(server)] = nil }
+                else { notHTTPSince[key(server)] = Date() }
+            }
+            localServers = local.shareable.filter { httpServers.contains(key($0)) }
             hasScanned = true
             scanning = false
         }
@@ -116,7 +134,6 @@ final class TunnelStore {
         guard let binary = cloudflaredPath else { return }
         if case .starting = launch { return }
         launch = .starting(port: port)
-        rememberPort(port)
 
         let process: Process
         let metrics: MetricsAddress
@@ -170,11 +187,17 @@ final class TunnelStore {
         for process in owned.values { process.waitUntilExit() }
     }
 
-    private func rememberPort(_ port: Int) {
-        recentPorts.removeAll { $0 == port }
-        recentPorts.insert(port, at: 0)
-        recentPorts = Array(recentPorts.prefix(4))
-        UserDefaults.standard.set(recentPorts, forKey: "recentPorts")
+    /// The public URL of a running tunnel that serves this local port, if any.
+    func publicURL(forPort port: Int) -> URL? {
+        func matches(_ service: String?) -> Bool {
+            guard let service, let colon = service.lastIndex(of: ":") else { return false }
+            let digits = service[service.index(after: colon)...].prefix(while: \.isNumber)
+            return Int(digits) == port
+        }
+        for tunnel in tunnels {
+            if let route = tunnel.routes.first(where: { matches($0.service) }), let url = route.url { return url }
+        }
+        return nil
     }
 
     // MARK: Helpers

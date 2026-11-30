@@ -13,6 +13,7 @@
 		31B619716D7051D6E711C080 /* libTunnelKit.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F484C4983E134C2961411641 /* libTunnelKit.a */; };
 		439110523731D66C2311ECE1 /* QuickTunnelLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85EC2C1C5EE411ADD006148 /* QuickTunnelLauncher.swift */; };
 		4E5CDCE487CB0081CB171736 /* TunnelKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2870B74E11BBCA9A8E7A166C /* TunnelKitTests.swift */; };
+		6A1EC69CB854382A7C226C92 /* LocalServers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E8CB355B92E35946734C4C8 /* LocalServers.swift */; };
 		758FAF81AB25E644AFBAA9D6 /* SystemProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F0DE276E5B869C18FDD5FD /* SystemProbe.swift */; };
 		78D6A7B7BE8904A85B966902 /* TunnelScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2FE2369BFF8467EBA162A3 /* TunnelScanner.swift */; };
 		801CFD60F607DFC2496A2544 /* libTunnelKit.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F484C4983E134C2961411641 /* libTunnelKit.a */; };
@@ -45,6 +46,7 @@
 		12415E57D44F639698A953EB /* MetricsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsClient.swift; sourceTree = "<group>"; };
 		13F05A4D90FAEAEA74AB197F /* TunnelglassMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelglassMark.swift; sourceTree = "<group>"; };
 		2870B74E11BBCA9A8E7A166C /* TunnelKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelKitTests.swift; sourceTree = "<group>"; };
+		2E8CB355B92E35946734C4C8 /* LocalServers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalServers.swift; sourceTree = "<group>"; };
 		3E6C7CBF67C151B7A829F02A /* Tunnel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tunnel.swift; sourceTree = "<group>"; };
 		4485127C97D15691004BB8C1 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		49B9642BB47A724E0A5FBC0E /* TunnelglassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelglassApp.swift; sourceTree = "<group>"; };
@@ -149,6 +151,7 @@
 			isa = PBXGroup;
 			children = (
 				E5322816FD1ABB6FC36467BE /* Invocation.swift */,
+				2E8CB355B92E35946734C4C8 /* LocalServers.swift */,
 				12415E57D44F639698A953EB /* MetricsClient.swift */,
 				61F0DE276E5B869C18FDD5FD /* SystemProbe.swift */,
 				3E6C7CBF67C151B7A829F02A /* Tunnel.swift */,
@@ -298,6 +301,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BD61288FB4F0E4D73318DF87 /* Invocation.swift in Sources */,
+				6A1EC69CB854382A7C226C92 /* LocalServers.swift in Sources */,
 				ABF7E74081AEFF08EC2C8EDA /* MetricsClient.swift in Sources */,
 				758FAF81AB25E644AFBAA9D6 /* SystemProbe.swift in Sources */,
 				F28F4967C165E39687FD6C2F /* Tunnel.swift in Sources */,

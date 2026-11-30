@@ -93,6 +93,7 @@ private struct HeaderView: View {
 private struct QuickTunnelForm: View {
     let store: TunnelStore
     @State private var portText = ""
+    @State private var showsPortField = false
     @FocusState private var focused: Bool
 
     private var port: Int? {
@@ -105,43 +106,37 @@ private struct QuickTunnelForm: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionTitle("Share a local port")
-            HStack(spacing: 8) {
-                HStack(spacing: 0) {
-                    Text("localhost:")
-                        .foregroundStyle(.secondary)
-                    TextField("3000", text: $portText)
-                        .textFieldStyle(.plain)
-                        .focused($focused)
-                        .onSubmit(start)
-                        .onAppear { focused = true }
-                }
-                .font(.system(size: 13, design: .monospaced))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 5)
-                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(.quaternary.opacity(0.6)))
-                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .strokeBorder(focused ? Color.accentColor.opacity(0.6) : .clear, lineWidth: 1))
-
-                Button(action: start) {
-                    Text("Start Quick Tunnel").frame(minWidth: 0)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.regular)
-                .disabled(port == nil || isStarting)
+            VStack(alignment: .leading, spacing: 2) {
+                SectionTitle("Share with a public link")
+                Text("Pick something running on this Mac to get a temporary trycloudflare.com link anyone can open.")
+                    .font(.system(size: 11)).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            if !store.recentPorts.isEmpty {
-                HStack(spacing: 6) {
-                    Text("Recent").font(.system(size: 11)).foregroundStyle(.tertiary)
-                    ForEach(store.recentPorts, id: \.self) { recent in
-                        Button(":" + String(recent)) {
-                            portText = String(recent)
-                            store.startQuickTunnel(port: recent)
-                        }
-                        .buttonStyle(ChipButtonStyle())
-                        .disabled(isStarting)
+
+            if store.localServers.isEmpty {
+                Text(store.hasScanned
+                     ? "No local servers found. Start your app (for example `npm run dev`) and it shows up here."
+                     : "Looking for local servers…")
+                    .font(.system(size: 12))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.vertical, 2)
+            } else {
+                VStack(spacing: 2) {
+                    ForEach(store.localServers) { server in
+                        ServerRow(store: store, server: server)
                     }
                 }
+            }
+
+            if showsPortField || (store.hasScanned && store.localServers.isEmpty) {
+                portField
+            } else {
+                Button("Not listed? Enter a port") {
+                    showsPortField = true
+                    focused = true
+                }
+                .buttonStyle(.link)
+                .font(.system(size: 11))
             }
             LaunchStatusView(store: store)
         }
@@ -149,9 +144,83 @@ private struct QuickTunnelForm: View {
         .padding(.vertical, 10)
     }
 
+    private var portField: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                HStack(spacing: 0) {
+                    Text("localhost:")
+                        .foregroundStyle(.secondary)
+                    TextField("port", text: $portText)
+                        .textFieldStyle(.plain)
+                        .focused($focused)
+                        .onSubmit(start)
+                }
+                .font(.system(size: 12, design: .monospaced))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(.quaternary.opacity(0.6)))
+                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .strokeBorder(focused ? Color.accentColor.opacity(0.6) : .clear, lineWidth: 1))
+
+                Button("Share", action: start)
+                    .controlSize(.small)
+                    .disabled(port == nil || isStarting)
+            }
+            if let port, !store.listeningPorts.contains(port) {
+                Text("Nothing is running on port " + String(port) + " right now, so the link will show an error until it is.")
+                    .font(.system(size: 10.5)).foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
     private func start() {
         guard let port else { return }
         store.startQuickTunnel(port: port)
+    }
+}
+
+private struct ServerRow: View {
+    let store: TunnelStore
+    let server: LocalServer
+    @State private var hovering = false
+
+    private var isStartingThis: Bool {
+        if case .starting(let port) = store.launch { port == server.port } else { false }
+    }
+
+    private var isStartingAny: Bool {
+        if case .starting = store.launch { true } else { false }
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(":" + String(server.port))
+                .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                .frame(minWidth: 44, alignment: .leading)
+            Text([server.name, server.project].compactMap { $0 }.joined(separator: " · "))
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            Spacer(minLength: 4)
+            if let url = store.publicURL(forPort: server.port) {
+                Button(store.copiedURL == url.absoluteString ? "Copied" : "Copy Link") { store.copy(url.absoluteString) }
+                    .controlSize(.small)
+                    .help(url.absoluteString)
+            } else if isStartingThis {
+                ProgressView().controlSize(.small)
+            } else {
+                Button("Share") { store.startQuickTunnel(port: server.port) }
+                    .controlSize(.small)
+                    .disabled(isStartingAny)
+            }
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(RoundedRectangle(cornerRadius: 6, style: .continuous)
+            .fill(Color.primary.opacity(hovering ? 0.07 : 0.035)))
+        .onHover { hovering = $0 }
     }
 }
 
@@ -165,7 +234,7 @@ private struct LaunchStatusView: View {
         case .starting(let port):
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
-                Text("Opening a tunnel to localhost:" + String(port) + "…")
+                Text("Opening a public link to localhost:" + String(port) + "…")
                     .font(.system(size: 12)).foregroundStyle(.secondary)
             }
         case .ready(_, let url):
@@ -547,15 +616,5 @@ private struct IconButtonStyle: ButtonStyle {
                 .fill(Color.primary.opacity(configuration.isPressed ? 0.15 : hovering ? 0.08 : 0)))
             .contentShape(Rectangle())
             .onHover { hovering = $0 }
-    }
-}
-
-private struct ChipButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 11, design: .monospaced))
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(Capsule().fill(Color.primary.opacity(configuration.isPressed ? 0.16 : 0.07)))
     }
 }

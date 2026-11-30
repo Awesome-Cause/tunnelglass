@@ -34,11 +34,11 @@ The technique this app relies on is confirmed in [cloudflare/cloudflared#1256](h
 ## How Tunnelglass differs
 
 1. **It observes first.** It lists *every* cloudflared tunnel on the Mac: one started with `cloudflared tunnel --url` in a terminal, a `brew services` or `cloudflared service install` launchd job, a named tunnel from `config.yml`, or one started by another tool. URLs come from cloudflared itself (`/quicktunnel`, config ingress), not from scraping logs.
-2. **It does one thing in a single panel.** You see what's exposed, copy or open the URL, and stop it, plus one action: share a port, and the link is copied once the edge connection is up.
+2. **It does one thing in a single panel.** You see what's exposed, copy or open the URL, and stop it, plus one action: share something already running (picked from a list of detected local web servers), and the link is copied once the edge connection is up.
 3. **It's small and trustworthy.** Native SwiftUI, a 1.9 MB universal app, no bundled binaries, no account, no telemetry, no network calls except to loopback metrics servers. It doesn't modify your cloudflared config: quick tunnels it starts use an empty config, so a named tunnel in `~/.cloudflared/config.yml` can't take over.
 4. **It's honest about health.** A green dot means `/ready` reports edge connections. Orange means the process is running but not connected. Gray means no metrics server was found.
 
-What it deliberately doesn't do: port scanning, creating named tunnels or DNS, request inspection, or account management. Barflare and Teitunnel already cover those well.
+What it deliberately doesn't do: a full port monitor (it only lists web servers, to pick what to share), creating named tunnels or DNS, request inspection, or account management. Barflare and Teitunnel already cover those well.
 
 ## Name
 
