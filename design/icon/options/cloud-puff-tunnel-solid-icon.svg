@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    Option: a black cloud whose off-centre puff is the tunnel, set apart by a border.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+    Everything stands on the base at y = 704. The tunnel is the tall puff left of centre:
+    an arch 300 wide centred on x = 462. The other puffs are a rounded base and one bump at x = 637.
+    The border is #tunnel-border: the arch's outline stroked in the tile's own gradient, which
+    leaves a 24-wide gap between the tunnel and the cloud. Change its stroke-width (48) to resize it.
+  -->
+  <defs>
+    <linearGradient id="tile-fill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="road-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111111" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#111111" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <!-- The way out of the tunnel, fading toward the viewer. -->
+  <path id="road" fill="url(#road-fill)" d="M312 704H612L672 924H252Z"/>
+
+  <!-- The cloud's other puffs: a rounded base and one bump on the right. -->
+  <g id="cloud" fill="#111111">
+    <rect x="198" y="494" width="628" height="210" rx="105"/>
+    <circle cx="637" cy="494" r="119"/>
+  </g>
+
+  <!-- The border: a gap in the tile colour around the tunnel's sides and top. -->
+  <path id="tunnel-border" fill="none" stroke="url(#tile-fill)" stroke-width="48" d="M312 704V473a150 150 0 0 1 300 0V704"/>
+
+  <!-- The tunnel: the tall puff, off centre. -->
+  <path id="tunnel" fill="#111111" d="M312 704V473a150 150 0 0 1 300 0v231Z"/>
+
+  <!-- Status: orange = connected, red (#ff383c) = broken. The halo is the same colour at 35%. -->
+  <circle id="dot-halo" cx="462" cy="512" r="92" fill="#f26b21" fill-opacity="0.35"/>
+  <circle id="dot" cx="462" cy="512" r="58" fill="#f26b21"/>
+</svg>

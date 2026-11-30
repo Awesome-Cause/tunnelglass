@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    A tunnel through a cloud, with a healthy tunnel's green dot at the far end.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+
+    The cloud is our own and is kept unlike Cloudflare's: white, never orange; symmetric about
+    x = 512; compact (590 wide, 365 tall); three lobes only: two equal side lobes (radius 125)
+    resting on the base at y = 692, and a centre dome (radius 205) that shares its centre,
+    (512, 532), with the tunnel arch. It is never shown without the tunnel.
+    To restyle: the two tile stops, #cloud, #arch, #dot.
+  -->
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="road-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1b07" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a1b07" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <!-- The way out of the tunnel, fading toward the viewer. -->
+  <path id="road" fill="url(#road-fill)" d="M407 692H617L690 924H334Z"/>
+
+  <path id="cloud" fill="#ffffff" d="M342 692A125 125 0 0 1 327 443A205 205 0 0 1 697 443A125 125 0 0 1 682 692Z"/>
+
+  <!-- The tunnel: a 210-wide mouth on the cloud's base, and a 132-wide arch deeper in. -->
+  <path id="arch" fill="#4a1b07" d="M407 692V532a105 105 0 0 1 210 0v160Z"/>
+  <path id="arch-inner" fill="#7c300d" d="M446 692V546a66 66 0 0 1 132 0v146Z"/>
+
+  <!-- Health: the app's dot with its 35% halo, at the far end of the tunnel. -->
+  <circle id="dot-halo" cx="512" cy="596" r="52" fill="#34c759" fill-opacity="0.35"/>
+  <circle id="dot" cx="512" cy="596" r="33" fill="#34c759"/>
+</svg>

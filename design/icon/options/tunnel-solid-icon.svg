@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    A tunnel in solid black, with a dot in the middle that carries the status.
+    The dot is orange when tunnels are connected; set #dot and #dot-halo to #ff383c for broken.
+    The arch is 440 wide and stands on the base at y = 756. To restyle: the two tile stops, #tunnel, #dot.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+  -->
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="road-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111111" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#111111" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <!-- The way out of the tunnel, fading toward the viewer. -->
+  <path id="road" fill="url(#road-fill)" d="M292 756H732L800 924H224Z"/>
+
+  <path id="tunnel" fill="#111111" d="M292 756V486a220 220 0 0 1 440 0v270Z"/>
+
+  <!-- Status: orange = connected, red (#ff383c) = broken. The halo is the same colour at 35%. -->
+  <circle id="dot-halo" cx="512" cy="536" r="112" fill="#f26b21" fill-opacity="0.35"/>
+  <circle id="dot" cx="512" cy="536" r="72" fill="#f26b21"/>
+</svg>

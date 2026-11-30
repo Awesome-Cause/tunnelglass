@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="18" height="18" fill="currentColor">
+  <title>Tunnelglass</title>
+  <!--
+    The app icon's shapes in one ink, drawn to fill the box for 18 px: no tile, no gradients.
+    The tunnel mouth is a 300-wide notch cut up into the cloud's base; the health dot sits inside it.
+  -->
+  <path id="cloud" d="M214 800A150 150 0 0 1 212 500A230 230 0 0 1 630 341A170 170 0 0 1 860 509A150 150 0 0 1 810 800H662V600A150 150 0 0 0 362 600V800Z"/>
+  <circle id="dot" cx="512" cy="668" r="64"/>
+</svg>

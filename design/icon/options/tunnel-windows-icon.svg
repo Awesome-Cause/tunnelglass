@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    D. A tunnel mouth built as an arched window: a white frame, a fanlight of glass with the
+    green health dot, and two panes below that look into the tunnel. No cloud.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+  -->
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="glass-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <!-- Behind the frame: glass in the fanlight, the dark of the tunnel in the two lower panes. -->
+  <path id="glass" fill="url(#glass-fill)" d="M336 494V476a176 176 0 0 1 352 0v18Z"/>
+  <path id="tunnel" fill="#4a1b07" d="M336 494H688V720H336Z"/>
+
+  <!-- Health: the app's dot with its 35% halo, in the fanlight like a signal over the portal. -->
+  <circle id="dot-halo" cx="512" cy="408" r="70" fill="#34c759" fill-opacity="0.35"/>
+  <circle id="dot" cx="512" cy="408" r="44" fill="#34c759"/>
+
+  <!-- The frame: a 60-thick arch (472 wide outside), a transom at the spring line, one mullion below it. -->
+  <g id="frame" fill="#ffffff">
+    <path id="arch" fill-rule="evenodd" d="M276 780V476a236 236 0 0 1 472 0v304ZM336 720h352V476a176 176 0 0 0-352 0Z"/>
+    <rect id="transom" x="316" y="476" width="392" height="40"/>
+    <rect id="mullion" x="492" y="496" width="40" height="244"/>
+  </g>
+</svg>

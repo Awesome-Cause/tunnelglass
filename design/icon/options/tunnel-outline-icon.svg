@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    Option: the tunnel as a black outline, with the status dot in the middle.
+    On a light tile, because an orange dot cannot sit on the orange tile.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+  -->
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffe6cc"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <path id="tunnel" fill="#111111" d="M292 756V486a220 220 0 0 1 440 0v270H668V486a156 156 0 0 0-312 0v270Z"/>
+  <circle id="dot" cx="512" cy="570" r="72" fill="#f26b21"/>
+</svg>

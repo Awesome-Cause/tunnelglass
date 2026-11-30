@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="18" height="18" fill="currentColor">
+  <title>Tunnelglass</title>
+  <!-- C in one ink: three arched windows cut out of the cloud. As a template image the windows are holes; to color them, draw each as its own shape. -->
+  <path id="cloud" fill-rule="evenodd" d="M272 800A180 180 0 0 1 247 442A290 290 0 0 1 777 442A180 180 0 0 1 752 800ZM214 740V640a58 58 0 0 1 116 0v100ZM440 740V600a72 72 0 0 1 144 0v140ZM694 740V640a58 58 0 0 1 116 0v100Z"/>
+</svg>

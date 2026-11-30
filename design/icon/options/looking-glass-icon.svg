@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    A looking glass over the mouth of a tunnel, with a healthy tunnel's green dot inside.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+    Everything is centred on the lens at (492, 492). To restyle: the two tile stops, #arch, #dot.
+  -->
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="glass-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <!-- The pane of glass inside the ring. -->
+  <circle id="glass" cx="492" cy="492" r="256" fill="url(#glass-fill)"/>
+
+  <!-- The tunnel: a 300-wide mouth standing on the bottom of the lens, and a 192-wide arch deeper in. -->
+  <path id="arch" fill="#4a1b07" d="M342 679V500a150 150 0 0 1 300 0v179a240 240 0 0 1-300 0Z"/>
+  <path id="arch-inner" fill="#7c300d" d="M396 712V516a96 96 0 0 1 192 0v196a240 240 0 0 1-192 0Z"/>
+
+  <!-- Health: the app's dot with its 35% halo, at the far end of the tunnel. -->
+  <circle id="dot-halo" cx="492" cy="548" r="72" fill="#34c759" fill-opacity="0.35"/>
+  <circle id="dot" cx="492" cy="548" r="46" fill="#34c759"/>
+
+  <!-- The looking glass: a 68-thick ring (radius 290 outside, 222 inside) and a handle at 45°. -->
+  <g id="lens" fill="#ffffff">
+    <path id="ring" fill-rule="evenodd" d="M492 202a290 290 0 1 0 0 580a290 290 0 1 0 0-580ZM492 270a222 222 0 1 1 0 444a222 222 0 1 1 0-444Z"/>
+    <rect id="handle" x="716" y="446" width="222" height="92" rx="46" transform="rotate(45 492 492)"/>
+  </g>
+</svg>

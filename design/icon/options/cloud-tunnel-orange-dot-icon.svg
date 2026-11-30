@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    A cloud whose tall puff, right of centre, is a tunnel. Cloud and tunnel are the same white;
+    a border keeps them apart. The dot in the tunnel carries the status.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+    Everything stands on the base at y = 704. The tunnel is an arch 300 wide centred on x = 562.
+    The other puffs are a rounded base and one bump at x = 387.
+    The border is #tunnel-border: the arch's outline stroked in the tile's own gradient, which
+    leaves a 24-wide gap between the tunnel and the cloud. Change its stroke-width (48) to resize it.
+    The dot is orange when tunnels are connected; set #dot and #dot-halo to #ff383c for broken.
+  -->
+  <defs>
+    <linearGradient id="tile-fill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <!-- The cloud's other puffs: a rounded base and one bump on the left. -->
+  <g id="cloud" fill="#ffffff">
+    <rect x="198" y="494" width="628" height="210" rx="105"/>
+    <circle cx="387" cy="494" r="119"/>
+  </g>
+
+  <!-- The border: a gap in the tile colour around the tunnel's sides and top. -->
+  <path id="tunnel-border" fill="none" stroke="url(#tile-fill)" stroke-width="48" d="M412 704V473a150 150 0 0 1 300 0V704"/>
+
+  <!-- The tunnel: the tall puff, off centre, in the same white as the cloud. -->
+  <path id="tunnel" fill="#ffffff" d="M412 704V473a150 150 0 0 1 300 0v231Z"/>
+
+  <!-- Status: orange = connected, red (#ff383c) = broken. The halo is the same colour at 35%. -->
+  <circle id="dot-halo" cx="562" cy="512" r="92" fill="#f26b21" fill-opacity="0.35"/>
+  <circle id="dot" cx="562" cy="512" r="58" fill="#f26b21"/>
+</svg>

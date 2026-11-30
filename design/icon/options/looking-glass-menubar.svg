@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="18" height="18" fill="currentColor">
+  <title>Tunnelglass</title>
+  <!--
+    The app icon's shapes in one ink, drawn larger and heavier for 18 px: no tile, no gradients.
+    The ring is 90 thick (about 1.6 px at 18 px). The health dot is a hole cut in the arch.
+    Centred on the lens at (476, 476).
+  -->
+  <path id="ring" fill-rule="evenodd" d="M476 96a380 380 0 1 0 0 760a380 380 0 1 0 0-760ZM476 186a290 290 0 1 1 0 580a290 290 0 1 1 0-580Z"/>
+  <rect id="handle" x="780" y="420" width="312" height="112" rx="56" transform="rotate(45 476 476)"/>
+  <path id="arch" fill-rule="evenodd" d="M286 708V500a190 190 0 0 1 380 0v208a300 300 0 0 1-380 0ZM476 452a72 72 0 1 0 0 144a72 72 0 1 0 0-144Z"/>
+</svg>

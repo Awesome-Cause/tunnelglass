@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    A tunnel: a white portal arch, the tunnel inside it, and a healthy tunnel's green dot at the far end.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+    Three nested arches share the centre line x = 512 and stand on the base at y = 756:
+    the portal (440 wide, 64 thick), the tunnel mouth (312 wide) and a deeper arch (200 wide).
+    To restyle: the two tile stops, #portal, #arch, #dot.
+  -->
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="road-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1b07" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a1b07" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <!-- The way out of the tunnel, fading toward the viewer. -->
+  <path id="road" fill="url(#road-fill)" d="M356 756H668L736 924H288Z"/>
+
+  <!-- The portal: a white arch, 64 thick. -->
+  <path id="portal" fill="#ffffff" d="M292 756V486a220 220 0 0 1 440 0v270Z"/>
+
+  <!-- The tunnel: its mouth, and a deeper arch inside it. -->
+  <path id="arch" fill="#4a1b07" d="M356 756V486a156 156 0 0 1 312 0v270Z"/>
+  <path id="arch-inner" fill="#7c300d" d="M412 756V502a100 100 0 0 1 200 0v254Z"/>
+
+  <!-- Health: the app's dot with its 35% halo, at the far end of the tunnel. -->
+  <circle id="dot-halo" cx="512" cy="580" r="76" fill="#34c759" fill-opacity="0.35"/>
+  <circle id="dot" cx="512" cy="580" r="48" fill="#34c759"/>
+</svg>

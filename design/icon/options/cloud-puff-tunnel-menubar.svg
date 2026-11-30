@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="18" height="18">
+  <title>Tunnelglass</title>
+  <!--
+    Option: the cloud and its tunnel puff in one ink, with a 56-wide gap (about 1 px at 18 px) around the tunnel.
+    #cloud is two pieces, left and right of the tunnel. The dot keeps its own colour: orange = connected, red #ff383c = broken.
+  -->
+  <path id="cloud" fill="currentColor" d="M170 793A150 150 0 0 1 170 507ZM710 800H810A150 150 0 0 0 860 509A170 170 0 0 0 671 331A270 270 0 0 1 710 470Z"/>
+  <path id="tunnel" fill="currentColor" d="M226 800V470a214 214 0 0 1 428 0v330Z"/>
+  <circle id="dot" cx="440" cy="540" r="100" fill="#f26b21"/>
+</svg>
