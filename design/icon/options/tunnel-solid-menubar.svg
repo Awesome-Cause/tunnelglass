@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="18" height="18">
+  <title>Tunnelglass</title>
+  <!--
+    The menu bar glyph: the tunnel in one ink (currentColor follows the menu bar), and a status dot.
+    The dot keeps its own colour: orange #f26b21 = connected, red #ff383c = broken.
+    No dot = no tunnels. A hollow orange ring = a quick tunnel is starting.
+  -->
+  <path id="tunnel" fill="currentColor" d="M132 930V480a380 380 0 0 1 760 0v450Z"/>
+  <circle id="dot" cx="512" cy="540" r="124" fill="#f26b21"/>
+</svg>

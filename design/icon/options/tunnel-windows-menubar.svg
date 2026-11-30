@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="18" height="18" fill="currentColor">
+  <title>Tunnelglass</title>
+  <!-- D in one ink: the arched frame, transom and mullion, with the health dot in the fanlight. -->
+  <path id="arch" fill-rule="evenodd" d="M152 928V462a360 360 0 0 1 720 0v466ZM248 832h528V462a264 264 0 0 0-528 0Z"/>
+  <rect id="transom" x="216" y="474" width="592" height="88"/>
+  <rect id="mullion" x="468" y="530" width="88" height="334"/>
+  <circle id="dot" cx="512" cy="352" r="72"/>
+</svg>

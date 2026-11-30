@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tunnelglass: live panes</title>
+<style>
+  body { margin: 0; padding: 28px 32px 40px; background: #1e1e1e; color: rgba(255,255,255,.85); font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p { margin: 0 0 20px; color: rgba(255,255,255,.55); max-width: 640px; }
+  .row { display: flex; gap: 28px; align-items: flex-end; margin-bottom: 28px; }
+  .cap { color: rgba(255,255,255,.55); font-size: 11px; margin-top: 6px; }
+  svg { display: block; }
+  /* What the app would do per tunnel: steady green = connected, pulsing yellow = connecting, grey = unknown. */
+  .pane { transition: fill .4s; }
+  .live .p1 { fill: #34c759; }
+  .live .p2 { animation: connecting 1s ease-in-out infinite alternate; fill: #ffd60a; }
+  .live .p3 { animation: cycle 8s steps(1) infinite; }
+  @keyframes connecting { from { fill-opacity: 1; } to { fill-opacity: .25; } }
+  @keyframes cycle { 0% { fill: #c7c7cc; } 35% { fill: #ffd60a; } 60% { fill: #34c759; } }
+  @media (prefers-reduced-motion: reduce) { .live .p2, .live .p3 { animation: none; } }
+</style>
+</head>
+<body>
+<h1>Live panes</h1>
+<p>Each pane is its own shape, so the app can color and pulse it per tunnel. Left: connected. Middle: connecting, pulsing. Right: cycling unknown, connecting, connected.</p>
+<div class="row live">
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="200" height="200">
+  
+  
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <path id="cloud" fill="#ffffff" d="M342 692A125 125 0 0 1 327 443A205 205 0 0 1 697 443A125 125 0 0 1 682 692Z"/>
+
+  
+  <path id="window-left" class="pane p1" fill="#34c759" d="M300 652V590a42 42 0 0 1 84 0v62Z"/>
+  <path id="window-middle" class="pane p2" fill="#34c759" d="M460 652V560a52 52 0 0 1 104 0v92Z"/>
+  <path id="window-right" class="pane p3" fill="#34c759" d="M640 652V590a42 42 0 0 1 84 0v62Z"/>
+</svg>
+<div class="cap">C · cloud with windows</div></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="64" height="64">
+  
+  
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <path id="cloud" fill="#ffffff" d="M342 692A125 125 0 0 1 327 443A205 205 0 0 1 697 443A125 125 0 0 1 682 692Z"/>
+
+  
+  <path id="window-left" class="pane p1" fill="#34c759" d="M300 652V590a42 42 0 0 1 84 0v62Z"/>
+  <path id="window-middle" class="pane p2" fill="#34c759" d="M460 652V560a52 52 0 0 1 104 0v92Z"/>
+  <path id="window-right" class="pane p3" fill="#34c759" d="M640 652V590a42 42 0 0 1 84 0v62Z"/>
+</svg>
+<div class="cap">64</div></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="32" height="32">
+  
+  
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <path id="cloud" fill="#ffffff" d="M342 692A125 125 0 0 1 327 443A205 205 0 0 1 697 443A125 125 0 0 1 682 692Z"/>
+
+  
+  <path id="window-left" class="pane p1" fill="#34c759" d="M300 652V590a42 42 0 0 1 84 0v62Z"/>
+  <path id="window-middle" class="pane p2" fill="#34c759" d="M460 652V560a52 52 0 0 1 104 0v92Z"/>
+  <path id="window-right" class="pane p3" fill="#34c759" d="M640 652V590a42 42 0 0 1 84 0v62Z"/>
+</svg>
+<div class="cap">32</div></div>
+</div>
+<div class="row live">
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="200" height="200">
+  
+  
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="road-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1b07" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a1b07" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <path id="road" fill="url(#road-fill)" d="M407 692H617L690 924H334Z"/>
+
+  <path id="cloud" fill="#ffffff" d="M342 692A125 125 0 0 1 327 443A205 205 0 0 1 697 443A125 125 0 0 1 682 692Z"/>
+
+  <path id="arch" fill="#4a1b07" d="M407 692V532a105 105 0 0 1 210 0v160Z"/>
+  <path id="arch-inner" fill="#7c300d" d="M446 692V546a66 66 0 0 1 132 0v146Z"/>
+
+  
+  <path id="window-left" class="pane p1" fill="#34c759" d="M306 644V590a36 36 0 0 1 72 0v54Z"/>
+  <circle id="dot" class="pane p2" cx="512" cy="596" r="36" fill="#34c759"/>
+  <path id="window-right" class="pane p3" fill="#34c759" d="M646 644V590a36 36 0 0 1 72 0v54Z"/>
+</svg>
+<div class="cap">B+C · tunnel with windows in the cloud</div></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="64" height="64">
+  
+  
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="road-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1b07" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a1b07" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <path id="road" fill="url(#road-fill)" d="M407 692H617L690 924H334Z"/>
+
+  <path id="cloud" fill="#ffffff" d="M342 692A125 125 0 0 1 327 443A205 205 0 0 1 697 443A125 125 0 0 1 682 692Z"/>
+
+  <path id="arch" fill="#4a1b07" d="M407 692V532a105 105 0 0 1 210 0v160Z"/>
+  <path id="arch-inner" fill="#7c300d" d="M446 692V546a66 66 0 0 1 132 0v146Z"/>
+
+  
+  <path id="window-left" class="pane p1" fill="#34c759" d="M306 644V590a36 36 0 0 1 72 0v54Z"/>
+  <circle id="dot" class="pane p2" cx="512" cy="596" r="36" fill="#34c759"/>
+  <path id="window-right" class="pane p3" fill="#34c759" d="M646 644V590a36 36 0 0 1 72 0v54Z"/>
+</svg>
+<div class="cap">64</div></div>
+  <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="32" height="32">
+  
+  
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="road-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1b07" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a1b07" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <path id="road" fill="url(#road-fill)" d="M407 692H617L690 924H334Z"/>
+
+  <path id="cloud" fill="#ffffff" d="M342 692A125 125 0 0 1 327 443A205 205 0 0 1 697 443A125 125 0 0 1 682 692Z"/>
+
+  <path id="arch" fill="#4a1b07" d="M407 692V532a105 105 0 0 1 210 0v160Z"/>
+  <path id="arch-inner" fill="#7c300d" d="M446 692V546a66 66 0 0 1 132 0v146Z"/>
+
+  
+  <path id="window-left" class="pane p1" fill="#34c759" d="M306 644V590a36 36 0 0 1 72 0v54Z"/>
+  <circle id="dot" class="pane p2" cx="512" cy="596" r="36" fill="#34c759"/>
+  <path id="window-right" class="pane p3" fill="#34c759" d="M646 644V590a36 36 0 0 1 72 0v54Z"/>
+</svg>
+<div class="cap">32</div></div>
+</div>
+</body>
+</html>

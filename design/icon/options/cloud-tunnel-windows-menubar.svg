@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="18" height="18" fill="currentColor">
+  <title>Tunnelglass</title>
+  <!-- B+C in one ink: the tunnel notch with its dot, and a window cut out of each side lobe. -->
+  <path id="cloud" fill-rule="evenodd" d="M272 800A180 180 0 0 1 247 442A290 290 0 0 1 777 442A180 180 0 0 1 752 800H662V560A150 150 0 0 0 362 560V800ZM177 740V650a50 50 0 0 1 100 0v90ZM747 740V650a50 50 0 0 1 100 0v90Z"/>
+  <circle id="dot" cx="512" cy="650" r="64"/>
+</svg>

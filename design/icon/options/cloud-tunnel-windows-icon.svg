@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    B+C. A tunnel through the cloud, with a window in each side lobe. Three lights:
+    recolor #window-left, #dot and #window-right to show a tunnel's health.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+    The cloud is the Tunnelglass cloud: white, symmetric, three lobes, the centre dome on (512, 532).
+  -->
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+    <linearGradient id="road-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1b07" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a1b07" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <path id="road" fill="url(#road-fill)" d="M407 692H617L690 924H334Z"/>
+
+  <path id="cloud" fill="#ffffff" d="M342 692A125 125 0 0 1 327 443A205 205 0 0 1 697 443A125 125 0 0 1 682 692Z"/>
+
+  <path id="arch" fill="#4a1b07" d="M407 692V532a105 105 0 0 1 210 0v160Z"/>
+  <path id="arch-inner" fill="#7c300d" d="M446 692V546a66 66 0 0 1 132 0v146Z"/>
+
+  <!-- The three lights: a window in each side lobe, and the dot at the far end of the tunnel. -->
+  <path id="window-left" class="pane p1" fill="#34c759" d="M306 644V590a36 36 0 0 1 72 0v54Z"/>
+  <circle id="dot" class="pane p2" cx="512" cy="596" r="36" fill="#34c759"/>
+  <path id="window-right" class="pane p3" fill="#34c759" d="M646 644V590a36 36 0 0 1 72 0v54Z"/>
+</svg>
