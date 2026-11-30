@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Tunnelglass</title>
+  <!--
+    A cloud whose tall puff, right of centre, is a tunnel. Cloud and tunnel are the same white;
+    a border keeps them apart. The dot in the tunnel is a hole: the tile shows through it.
+    macOS icon grid: an 824 tile centred on the 1024 canvas, corner radius 184 (22%).
+    Everything stands on the base at y = 704. The tunnel is an arch 300 wide centred on x = 562.
+    The other puffs are a rounded base and one bump at x = 387.
+    #tunnel-border and #dot are painted with the tile's own gradient, so they read as cut-outs:
+    a 24-wide gap around the tunnel (stroke-width 48) and a 140-wide hole in it.
+    For a broken tunnel, set #dot to fill="#ff383c".
+  -->
+  <defs>
+    <linearGradient id="tile-fill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924">
+      <stop offset="0" stop-color="#fa9e33"/>
+      <stop offset="1" stop-color="#f26b21"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="tile" x="100" y="100" width="824" height="824" rx="184" fill="url(#tile-fill)"/>
+
+  <!-- The cloud's other puffs: a rounded base and one bump on the left. -->
+  <g id="cloud" fill="#ffffff">
+    <rect x="198" y="494" width="628" height="210" rx="105"/>
+    <circle cx="387" cy="494" r="119"/>
+  </g>
+
+  <!-- The border: a gap in the tile colour around the tunnel's sides and top. -->
+  <path id="tunnel-border" fill="none" stroke="url(#tile-fill)" stroke-width="48" d="M412 704V473a150 150 0 0 1 300 0V704"/>
+
+  <!-- The tunnel: the tall puff, off centre, in the same white as the cloud. -->
+  <path id="tunnel" fill="#ffffff" d="M412 704V473a150 150 0 0 1 300 0v231Z"/>
+
+  <!-- The dot: a hole through the tunnel, showing the tile. -->
+  <circle id="dot" cx="562" cy="512" r="70" fill="url(#tile-fill)"/>
+</svg>
