@@ -1,0 +1,57 @@
+# Source for Tunnelglass.xcodeproj. After changing this file or adding source files, run:
+#   brew install xcodegen && xcodegen
+name: Tunnelglass
+options:
+  bundleIdPrefix: com.danielhayessmith
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  TunnelKit:
+    type: library.static
+    platform: macOS
+    sources: [Sources/TunnelKit]
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: TunnelKit
+  Tunnelglass:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/Tunnelglass
+      - path: Resources/AppIcon.icns
+        buildPhase: resources
+    dependencies:
+      - target: TunnelKit
+    settings:
+      base:
+        INFOPLIST_FILE: Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.danielhayessmith.Tunnelglass
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        # Ad-hoc signing runs without an Apple account; pick your team in Signing & Capabilities to sign for real.
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+  TunnelKitTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/TunnelKitTests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: TunnelKit
+schemes:
+  Tunnelglass:
+    build:
+      targets:
+        Tunnelglass: all
+    run:
+      config: Debug
+    test:
+      targets: [TunnelKitTests]

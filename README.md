@@ -36,15 +36,23 @@ Tunnelglass is a small native macOS app (SwiftUI, no Electron) that finds every 
 
 You need Xcode 16 or later, or the Swift 6 toolchain.
 
+**In Xcode:** open `Tunnelglass.xcodeproj`, choose the `Tunnelglass` scheme and My Mac, then press ⌘R to run or ⌘U to run the tests.
+
 ```sh
-git clone <this repo> tunnelglass && cd tunnelglass
+git clone https://github.com/Awesome-Cause/tunnelglass.git && cd tunnelglass
+open Tunnelglass.xcodeproj
+```
+
+**From the command line:**
+
+```sh
 scripts/build-app.sh            # universal build → build/Tunnelglass.app
 open build/Tunnelglass.app
 ```
 
 - `ARCHS=arm64 scripts/build-app.sh` builds for one architecture only, which is faster.
 - `swift test` runs the parser and discovery tests.
-- `open Package.swift` opens the project in Xcode. Run the `Tunnelglass` scheme.
+- The Xcode project is generated from `project.yml`. After adding source files, run `brew install xcodegen && xcodegen`.
 
 The script ad-hoc signs the app. Set `SIGN_IDENTITY="Developer ID Application: …"` to sign it for distribution.
 

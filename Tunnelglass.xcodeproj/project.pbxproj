@@ -1,0 +1,616 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		058D5BA28F5331BF13797E8D /* TunnelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FF1CC3D40A9373F0ADC6D90 /* TunnelStore.swift */; };
+		1E5299AFFF2E1BDB0A0B5DCD /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 4485127C97D15691004BB8C1 /* AppIcon.icns */; };
+		2B5BB7EDFFF8D810046424CC /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADD86969BC28A6B371B4CA2E /* MenuContentView.swift */; };
+		31B619716D7051D6E711C080 /* libTunnelKit.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F484C4983E134C2961411641 /* libTunnelKit.a */; };
+		439110523731D66C2311ECE1 /* QuickTunnelLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85EC2C1C5EE411ADD006148 /* QuickTunnelLauncher.swift */; };
+		4E5CDCE487CB0081CB171736 /* TunnelKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2870B74E11BBCA9A8E7A166C /* TunnelKitTests.swift */; };
+		758FAF81AB25E644AFBAA9D6 /* SystemProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F0DE276E5B869C18FDD5FD /* SystemProbe.swift */; };
+		78D6A7B7BE8904A85B966902 /* TunnelScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2FE2369BFF8467EBA162A3 /* TunnelScanner.swift */; };
+		801CFD60F607DFC2496A2544 /* libTunnelKit.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F484C4983E134C2961411641 /* libTunnelKit.a */; };
+		99EF88ABF43F7CF885FA6A02 /* TunnelglassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49B9642BB47A724E0A5FBC0E /* TunnelglassApp.swift */; };
+		A6FCCA6106D3EB562AC2BAEC /* TunnelConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63C1BB2E621C7DB42F64E0C7 /* TunnelConfig.swift */; };
+		ABF7E74081AEFF08EC2C8EDA /* MetricsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12415E57D44F639698A953EB /* MetricsClient.swift */; };
+		BD61288FB4F0E4D73318DF87 /* Invocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5322816FD1ABB6FC36467BE /* Invocation.swift */; };
+		E433A9E7CEABC13EB44E10B3 /* TunnelglassMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13F05A4D90FAEAEA74AB197F /* TunnelglassMark.swift */; };
+		F28F4967C165E39687FD6C2F /* Tunnel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6C7CBF67C151B7A829F02A /* Tunnel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3AF7BA21EB5743FAD778EFF7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2702A887E23B5B69F06A539 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 88BA8DC738B226453EE43EB7;
+			remoteInfo = TunnelKit;
+		};
+		BE19605EB16CE0430099C1E2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2702A887E23B5B69F06A539 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 88BA8DC738B226453EE43EB7;
+			remoteInfo = TunnelKit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		12415E57D44F639698A953EB /* MetricsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsClient.swift; sourceTree = "<group>"; };
+		13F05A4D90FAEAEA74AB197F /* TunnelglassMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelglassMark.swift; sourceTree = "<group>"; };
+		2870B74E11BBCA9A8E7A166C /* TunnelKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelKitTests.swift; sourceTree = "<group>"; };
+		3E6C7CBF67C151B7A829F02A /* Tunnel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tunnel.swift; sourceTree = "<group>"; };
+		4485127C97D15691004BB8C1 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		49B9642BB47A724E0A5FBC0E /* TunnelglassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelglassApp.swift; sourceTree = "<group>"; };
+		5FF1CC3D40A9373F0ADC6D90 /* TunnelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelStore.swift; sourceTree = "<group>"; };
+		61F0DE276E5B869C18FDD5FD /* SystemProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemProbe.swift; sourceTree = "<group>"; };
+		63C1BB2E621C7DB42F64E0C7 /* TunnelConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelConfig.swift; sourceTree = "<group>"; };
+		907B9EC2B1F0A8D271625A9F /* TunnelKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TunnelKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		ADD86969BC28A6B371B4CA2E /* MenuContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContentView.swift; sourceTree = "<group>"; };
+		AE2FE2369BFF8467EBA162A3 /* TunnelScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelScanner.swift; sourceTree = "<group>"; };
+		C85EC2C1C5EE411ADD006148 /* QuickTunnelLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickTunnelLauncher.swift; sourceTree = "<group>"; };
+		E4E2C2F247623CFE769092AD /* Tunnelglass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tunnelglass.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5322816FD1ABB6FC36467BE /* Invocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Invocation.swift; sourceTree = "<group>"; };
+		F484C4983E134C2961411641 /* libTunnelKit.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libTunnelKit.a; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9A6FAB41ED72E008165A5C2B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				31B619716D7051D6E711C080 /* libTunnelKit.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B54FE399C1F194EDEC7EA8AA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				801CFD60F607DFC2496A2544 /* libTunnelKit.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0810E317E090AE0C1955EAA3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F484C4983E134C2961411641 /* libTunnelKit.a */,
+				E4E2C2F247623CFE769092AD /* Tunnelglass.app */,
+				907B9EC2B1F0A8D271625A9F /* TunnelKitTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1B643BB7EB46E0A31E924E26 /* TunnelKitTests */ = {
+			isa = PBXGroup;
+			children = (
+				2870B74E11BBCA9A8E7A166C /* TunnelKitTests.swift */,
+			);
+			path = TunnelKitTests;
+			sourceTree = "<group>";
+		};
+		2C17AF8422213464A23B0928 = {
+			isa = PBXGroup;
+			children = (
+				DD0DA52D5039A915F4CE8CCF /* Resources */,
+				3D358BB9DBCF0B04879C83F4 /* Sources */,
+				AE356BE74BC478C29C7355B8 /* Tests */,
+				0810E317E090AE0C1955EAA3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3D358BB9DBCF0B04879C83F4 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				89E7C7E1E1DCAE84BFD129EE /* Tunnelglass */,
+				F7B7AF16B338625CB2D9FC19 /* TunnelKit */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		89E7C7E1E1DCAE84BFD129EE /* Tunnelglass */ = {
+			isa = PBXGroup;
+			children = (
+				ADD86969BC28A6B371B4CA2E /* MenuContentView.swift */,
+				C85EC2C1C5EE411ADD006148 /* QuickTunnelLauncher.swift */,
+				49B9642BB47A724E0A5FBC0E /* TunnelglassApp.swift */,
+				13F05A4D90FAEAEA74AB197F /* TunnelglassMark.swift */,
+				5FF1CC3D40A9373F0ADC6D90 /* TunnelStore.swift */,
+			);
+			path = Tunnelglass;
+			sourceTree = "<group>";
+		};
+		AE356BE74BC478C29C7355B8 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				1B643BB7EB46E0A31E924E26 /* TunnelKitTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		DD0DA52D5039A915F4CE8CCF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4485127C97D15691004BB8C1 /* AppIcon.icns */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F7B7AF16B338625CB2D9FC19 /* TunnelKit */ = {
+			isa = PBXGroup;
+			children = (
+				E5322816FD1ABB6FC36467BE /* Invocation.swift */,
+				12415E57D44F639698A953EB /* MetricsClient.swift */,
+				61F0DE276E5B869C18FDD5FD /* SystemProbe.swift */,
+				3E6C7CBF67C151B7A829F02A /* Tunnel.swift */,
+				63C1BB2E621C7DB42F64E0C7 /* TunnelConfig.swift */,
+				AE2FE2369BFF8467EBA162A3 /* TunnelScanner.swift */,
+			);
+			path = TunnelKit;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		40FB98707DFE8A15BFF49D51 /* Tunnelglass */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B52E0F2680ABB04A58DFC35 /* Build configuration list for PBXNativeTarget "Tunnelglass" */;
+			buildPhases = (
+				8C06B4FF8D73186368399EEE /* Sources */,
+				AEF6D2FDE1ECC4C25701F1AC /* Resources */,
+				9A6FAB41ED72E008165A5C2B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9BE95118B8C40CB86B34F1B5 /* PBXTargetDependency */,
+			);
+			name = Tunnelglass;
+			packageProductDependencies = (
+			);
+			productName = Tunnelglass;
+			productReference = E4E2C2F247623CFE769092AD /* Tunnelglass.app */;
+			productType = "com.apple.product-type.application";
+		};
+		87BFEEFCAEF09237F3670726 /* TunnelKitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 22C156484849202917F5D6A6 /* Build configuration list for PBXNativeTarget "TunnelKitTests" */;
+			buildPhases = (
+				11C9A99FA909738B527D0DAC /* Sources */,
+				B54FE399C1F194EDEC7EA8AA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7DFDB6C43EE897DD082D69DC /* PBXTargetDependency */,
+			);
+			name = TunnelKitTests;
+			packageProductDependencies = (
+			);
+			productName = TunnelKitTests;
+			productReference = 907B9EC2B1F0A8D271625A9F /* TunnelKitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		88BA8DC738B226453EE43EB7 /* TunnelKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2569B11008E217518DEA82CE /* Build configuration list for PBXNativeTarget "TunnelKit" */;
+			buildPhases = (
+				32F37905F6F9CDD3F250EF43 /* Sources */,
+				F300C739365A2815AF12749D /* Copy Swift Objective-C Interface Header */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TunnelKit;
+			packageProductDependencies = (
+			);
+			productName = TunnelKit;
+			productReference = F484C4983E134C2961411641 /* libTunnelKit.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2702A887E23B5B69F06A539 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					40FB98707DFE8A15BFF49D51 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 2AF711DAD4EEAE8FD588FEA8 /* Build configuration list for PBXProject "Tunnelglass" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2C17AF8422213464A23B0928;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0810E317E090AE0C1955EAA3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				88BA8DC738B226453EE43EB7 /* TunnelKit */,
+				40FB98707DFE8A15BFF49D51 /* Tunnelglass */,
+				87BFEEFCAEF09237F3670726 /* TunnelKitTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AEF6D2FDE1ECC4C25701F1AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E5299AFFF2E1BDB0A0B5DCD /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F300C739365A2815AF12749D /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		11C9A99FA909738B527D0DAC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E5CDCE487CB0081CB171736 /* TunnelKitTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		32F37905F6F9CDD3F250EF43 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD61288FB4F0E4D73318DF87 /* Invocation.swift in Sources */,
+				ABF7E74081AEFF08EC2C8EDA /* MetricsClient.swift in Sources */,
+				758FAF81AB25E644AFBAA9D6 /* SystemProbe.swift in Sources */,
+				F28F4967C165E39687FD6C2F /* Tunnel.swift in Sources */,
+				A6FCCA6106D3EB562AC2BAEC /* TunnelConfig.swift in Sources */,
+				78D6A7B7BE8904A85B966902 /* TunnelScanner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8C06B4FF8D73186368399EEE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B5BB7EDFFF8D810046424CC /* MenuContentView.swift in Sources */,
+				439110523731D66C2311ECE1 /* QuickTunnelLauncher.swift in Sources */,
+				058D5BA28F5331BF13797E8D /* TunnelStore.swift in Sources */,
+				99EF88ABF43F7CF885FA6A02 /* TunnelglassApp.swift in Sources */,
+				E433A9E7CEABC13EB44E10B3 /* TunnelglassMark.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7DFDB6C43EE897DD082D69DC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 88BA8DC738B226453EE43EB7 /* TunnelKit */;
+			targetProxy = 3AF7BA21EB5743FAD778EFF7 /* PBXContainerItemProxy */;
+		};
+		9BE95118B8C40CB86B34F1B5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 88BA8DC738B226453EE43EB7 /* TunnelKit */;
+			targetProxy = BE19605EB16CE0430099C1E2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		11FE72223B11B447F962000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielhayessmith.TunnelKit;
+				PRODUCT_MODULE_NAME = TunnelKit;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		1FCD3E4C11981FD16673A554 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielhayessmith.TunnelKitTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		4A77763664F1E4C5BCD443DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielhayessmith.TunnelKitTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		84AC4BEF183BAA0DA1B86A97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		8F53CF630BA6373F003BAF6D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielhayessmith.Tunnelglass;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BBF0E24E06E744AD0F19964C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielhayessmith.Tunnelglass;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		CF33A120C4610B71AB6F575B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielhayessmith.TunnelKit;
+				PRODUCT_MODULE_NAME = TunnelKit;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		ED7D09B5327A949F3261FC57 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		22C156484849202917F5D6A6 /* Build configuration list for PBXNativeTarget "TunnelKitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1FCD3E4C11981FD16673A554 /* Debug */,
+				4A77763664F1E4C5BCD443DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2569B11008E217518DEA82CE /* Build configuration list for PBXNativeTarget "TunnelKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CF33A120C4610B71AB6F575B /* Debug */,
+				11FE72223B11B447F962000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2AF711DAD4EEAE8FD588FEA8 /* Build configuration list for PBXProject "Tunnelglass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED7D09B5327A949F3261FC57 /* Debug */,
+				84AC4BEF183BAA0DA1B86A97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2B52E0F2680ABB04A58DFC35 /* Build configuration list for PBXNativeTarget "Tunnelglass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F53CF630BA6373F003BAF6D /* Debug */,
+				BBF0E24E06E744AD0F19964C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A2702A887E23B5B69F06A539 /* Project object */;
+}
