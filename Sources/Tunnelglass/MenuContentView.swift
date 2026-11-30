@@ -7,17 +7,17 @@ struct MenuBarLabel: View {
     var body: some View {
         let count = store.tunnels.count
         HStack(spacing: 3) {
-            Image(systemName: symbol)
+            Image(nsImage: TunnelglassMark.menuBarImage(state))
             if count > 0 { Text(String(count)) }
         }
         .accessibilityLabel("Tunnelglass, \(count) tunnels")
     }
 
-    private var symbol: String {
-        if case .starting = store.launch { return "icloud.and.arrow.up" }
-        if store.tunnels.isEmpty { return "cloud" }
+    private var state: TunnelglassMark.State {
+        if case .starting = store.launch { return .starting }
+        if store.tunnels.isEmpty { return .empty }
         let allHealthy = store.tunnels.allSatisfy { if case .healthy = $0.health { true } else { false } }
-        return allHealthy ? "cloud.fill" : "exclamationmark.icloud"
+        return allHealthy ? .connected : .broken
     }
 }
 
@@ -54,9 +54,9 @@ private struct HeaderView: View {
                 RoundedRectangle(cornerRadius: 7, style: .continuous)
                     .fill(LinearGradient(colors: [Color(red: 0.98, green: 0.62, blue: 0.20), Color(red: 0.95, green: 0.42, blue: 0.13)],
                                          startPoint: .top, endPoint: .bottom))
-                Image(systemName: "cloud.fill")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white)
+                TunnelglassShape()
+                    .fill(.white, style: FillStyle(eoFill: true))
+                    .frame(width: 18, height: 11)
             }
             .frame(width: 26, height: 26)
             VStack(alignment: .leading, spacing: 1) {

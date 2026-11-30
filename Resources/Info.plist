@@ -8,6 +8,8 @@
 	<string>Tunnelglass</string>
 	<key>CFBundleExecutable</key>
 	<string>Tunnelglass</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.danielhayessmith.Tunnelglass</string>
 	<key>CFBundleInfoDictionaryVersion</key>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="18" height="18">
+  <title>Tunnelglass</title>
+  <!--
+    The menu bar glyph: the cloud and its tunnel puff in one ink (currentColor follows the menu bar),
+    with a 56-wide gap (about 1 px at 18 px) around the tunnel. #cloud is two pieces, left and right of it.
+    The dot is a hole in the tunnel, so the menu bar shows through: a plain template image.
+    Other states: no hole = no tunnels; a ring-shaped hole = a quick tunnel is starting;
+    the hole filled with red #ff383c = a tunnel is broken (the only state with a colour).
+  -->
+  <path id="cloud" fill="currentColor" d="M314 800H214A150 150 0 0 1 164 509A170 170 0 0 1 353 331A270 270 0 0 0 314 470ZM854 793A150 150 0 0 0 854 507Z"/>
+  <path id="tunnel" fill="currentColor" fill-rule="evenodd" d="M370 800V470a214 214 0 0 1 428 0v330ZM584 440a100 100 0 1 0 0 200a100 100 0 1 0 0-200Z"/>
+</svg>

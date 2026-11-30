@@ -18,6 +18,8 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin_dir/Tunnelglass" "$app/Contents/MacOS/Tunnelglass"
 cp Resources/Info.plist "$app/Contents/Info.plist"
+# The icon is drawn by scripts/make-icon.swift; rerun that when the artwork changes.
+cp Resources/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 
 codesign --force --options runtime --timestamp=none --sign "${SIGN_IDENTITY:--}" "$app"
 codesign --verify --strict "$app"
